@@ -2,7 +2,7 @@
 Scope methods are used to help tests access scope resources without knowing specifics such as IP address, Ports, Bucket name, etc..   These are defined [lib/template.go](https://github.com/couchbaselabs/sequoia/blob/master/lib/template.go) and work in conjunction with [golang text/template](https://golang.org/pkg/text/template/) to create dynamic tests that can adopt to various scopes.
 
 
-### Server Methods
+### Server Selectors
 
 **.Nodes:**
 
@@ -84,8 +84,14 @@ command: "query --host {{.NthDataNode 4}} --ddoc scale..."
 
 Downstream method to resolve IP address from a cluster group.
 
+**| noport**
 
-### Bucket methods
+Strip the port from the ip host (if exists)
+```
+command: "{{.Orchestrator | noport}}"
+```
+
+### Bucket Selectors
 **.Bucket**
 
 Returns the first bucket defined on the first cluster
@@ -111,6 +117,54 @@ Downstream method for selecting a bucket from cluster group.  Useful when you wa
 # load into 2nd bucket on 2nd cluster
 command: "kv --ops 10000 --create 100 --bucket {{.Nodes | .Cluster 1 | bucket 0}}"
 ```
+
+### Attribute Selectors
+
+Attribute selectors can be used to reference scope variables such as rest_port, rest_password.
+
+**.Attr**
+
+Generic attribute selector used to reference scope keys.  Supported attributes are
+
+* rest_username
+* rest_password
+* rest_port
+* view_port
+* ram
+* name
+
+```yaml
+# select rest username from cluster 1 
+command: "... --xdcr-username {{.Nodes | .Cluster 1 | .Attr `rest_username`}}"
+```
+
+**.RestUsername**
+
+Shortcut to get rest username for the orchestrator
+
+```yaml
+# select rest username from cluster 1  
+command:  "rebalance  -u  {{.RestUsername}} ..."
+```
+
+**.RestPassword**
+
+Shortcut to get rest password for the orchestrator
+
+```yaml
+# select rest username from cluster 1  
+command:  "rebalance -p  {{.RestPassword}} ..."
+```
+
+
+### Utility Methods
+
+DoOnce
+
+Version
+
+Scale
+
 
 
 
