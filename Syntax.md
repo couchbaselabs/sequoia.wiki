@@ -35,7 +35,7 @@ The scope file defines what resources to present to the test.
 ---
 # buckets directive define bucket configuration.  
 # multiple buckets can be created with same prefix name,
-# the result being the bucket name with index as suffix.
+# this causes the name key to be extrapolated.
 # i.e. other-1, other-2, resulting from count=2 below.
 # Buckets are created during setup.  
 buckets: 
@@ -81,3 +81,24 @@ servers:
      init_nodes: 2
      buckets: other
 ```
+
+As mentioned above the servers here are just reference names and not real hostnames.  See Providers page for information about how the provider supplies the backing IP addresses to scopes.
+
+The above scope can be referenced in the test using [Scope Methods](https://github.com/couchbaselabs/sequoia/wiki/Scope-Methods).  For example, you could run tpcc container against the query node on local cluster:
+
+```yaml
+-
+   image: sequoiatools/tpcc
+   command:  "./run.sh {{.QueryNode}}:8093 util/cbcrindex.sql"
+   wait: true
+```
+
+Or you can run pillow fight on the 2nd node of the remote cluster
+
+```yaml
+-
+   image: sequoiatools/pillowfight
+   command: "-U  {{.Cluster 1 | net 1}} -I {{.Scale 1000}} -B {{.Scale 100}} -t 4 -c 10"
+```
+
+Show me more [Scope Methods](https://github.com/couchbaselabs/sequoia/wiki/Scope-Methods)
