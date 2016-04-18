@@ -4,10 +4,6 @@ Scope methods are used to help tests access scope resources without knowing spec
 
 ### Server Methods
 
-**net**
-
-Helper method to resolve ip address of the server names used by scope.  This method often used at the end of a pipeline as seen below.
-
 **.Nodes:**
 
 Generates a list of all nodes defined in the scope.  This example shows piping the output into the 'net' method to filter just the ip address of the 1st node in the list.
@@ -56,7 +52,6 @@ image: sequoiatools/cbq
 command: "-e=http://{{.QueryNode}}:8093 ..."
 ```
 
-
 **.NthQueryNode**
 
 Shortcut to get Nth query node from the cluster, where N=0 is the first query node.
@@ -85,6 +80,37 @@ Shortcut to get Nth data node from the cluster, where N=0 is the first data node
 command: "query --host {{.NthDataNode 4}} --ddoc scale..."
 ```
 
+**| net**
+
+Downstream method to resolve IP address from a cluster group.
+
+
 ### Bucket methods
-**.BucketName**
+**.Bucket**
+
+Returns the first bucket defined on the first cluster
+
+```yaml
+# 10k ops to first bucket
+command: "kv --ops 10000 --create 100 --bucket {{.Bucket}}"
+```
+
+**.NthBucket**
+
+Returns the Nth bucket defined on the first cluster.
+
+```yaml
+# 10k ops to the third bucket
+command: "kv --ops 10000 --create 100 --bucket {{.NthBucket 2}}"
+```
+
+**| bucket**
+
+Downstream method for selecting a bucket from cluster group.  Useful when you want a bucket from a different cluster.
+```yaml
+# load into 2nd bucket on 2nd cluster
+command: "kv --ops 10000 --create 100 --bucket {{.Nodes | .Cluster 1 | bucket 0}}"
+```
+
+
 
