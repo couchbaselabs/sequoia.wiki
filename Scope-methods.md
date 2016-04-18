@@ -42,20 +42,16 @@ servers: # each server tag represents a cluster
 
 **.Nodes:**
 
-`
-command: "-U  {{.Nodes | net 0}} -B 100 -t 1 -c 10"
-`
-
 Generates a list of all nodes defined in the scope.  This example shows piping the output into the 'net' method to filter just the ip address of the 1st node in the list.
 
-`
-command: "-U  local-1 -B 100 -t 1 -c 10"
-`
+```yaml
+command: "-U  {{.Nodes | net 0}} -B 100 -t 1 -c 10"   # ip local-1
+```
+
 
 **.Cluster:**
-
-`
-command: "-U  {{.Cluster <N> | net 0}} -B 100 -t 1 -c 10"
-`
-
 Generates a list of all nodes defined within the first cluster from the scope.
+
+```yaml
+command: "-U  {{.Cluster 1 | net 0}} -B 100 -t 1 -c 10"  # ip of remote-1
+```
