@@ -158,12 +158,38 @@ command:  "rebalance -p  {{.RestPassword}} ..."
 
 
 ### Utility Methods
+The following methods offer dynamic control and scalability to the test
 
-DoOnce
+**.Scale**
 
-Version
+Numeric factor to scale by as defined in config.yml.  This method will multiple it's argument by the specified scale.  For use to increase/decrease stress from loaders.  
 
-Scale
+```yaml
+# multiply by scale factor
+image: sequoiatools/pillowfight
+command: "-U  {{.Orchestrator}} -I {{.Scale 1000}} -B {{.Scale 100}} -t 4 -c 10"
+```
+
+**.DoOnce**
+
+Require that a task should only run once.  For use with longevity testing when test is continually repeated.
+```yaml
+# only setup xdcr once
+image: sequoiatools/couchbase-cli
+requires:  "{{eq true .DoOnce }}"
+command:  "xdcr-setup -c {{.Orchestrator}} --create --xdcr-cluster-name remote 
+```
+
+**.Version**
+
+Require that a task is only run at specified version.  This directive returns value of currently tested version for comparison.
+
+```yaml
+# tpcc requires couchbase > 4.0
+image: sequoiatools/tpcc
+requires:  "{{.Version | le 4.0 | eq .DoOnce}}"
+command:  "./run.sh {{.QueryNode}}:8093 util/cbcrindex.sql"
+```
 
 
 
