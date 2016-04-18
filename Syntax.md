@@ -89,8 +89,7 @@ The above scope can be referenced in the test using [Scope Methods](https://gith
 ```yaml
 -
    image: sequoiatools/tpcc
-   command:  "./run.sh {{.QueryNode}}:8093 util/cbcrindex.sql"
-   wait: true
+   command:  "./run.sh {{.QueryNode}}:8093 util/cbcrindex.sql"  # local-4
 ```
 
 Or you can run pillow fight on the 2nd node of the remote cluster
@@ -98,7 +97,37 @@ Or you can run pillow fight on the 2nd node of the remote cluster
 ```yaml
 -
    image: sequoiatools/pillowfight
-   command: "-U  {{.Cluster 1 | net 1}} -I {{.Scale 1000}} -B {{.Scale 100}} -t 4 -c 10"
+   command: "-U  {{.Cluster 1 | net 1}} -I {{.Scale 1000}} -B {{.Scale 100}} -t 4 -c 10" # remote-2
 ```
 
-Show me more [Scope Methods](https://github.com/couchbaselabs/sequoia/wiki/Scope-Methods)
+[More Scope Methods](https://github.com/couchbaselabs/sequoia/wiki/Scope-Methods)
+
+### Test File
+
+Test file defines containers to run along with commands for writing end-to-end tests.
+
+``yaml
+# syntax
+-
+   image: <docker_image>
+   command: <docker_command>
+   entrypoint: [optional entry point for docker container]
+   wait:  [true | false] # if execution should wait for container to compete, default = false
+   requires:  [boolean expression]  # if false is returned container is not run
+-
+   image: ...
+```
+
+Image can be omitted if same command is running consecutively using same image.
+For example:
+
+```yaml
+-
+   image: sequoiatools/pillowfight
+   command: "-U {{.Orchestrator}} -M 512 -p aaa -I {{.Scale 1000}} -B {{.Scale 100}} -t 4  --rate-limit {{.Scale 100}}"
+-
+   command: "-U {{.Orchestrator}} -M 512 -p bbb -I {{.Scale 1000}} -B {{.Scale 100}} -t 4  --rate-limit {{.Scale 1000}}"
+-
+   command: "-U {{.Orchestrator}} -M 512 -p ccc -I {{.Scale 1000}} -B {{.Scale 100}} -t 4  --rate-limit {{.Scale 1000}}"
+```
+
