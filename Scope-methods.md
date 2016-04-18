@@ -64,5 +64,23 @@ image: sequoiatools/cbq
 command: "-e=http://{{.NthQueryNode 1}}:8093 ..."
 ```
 
+**.DataNode**
+Shortcut to get first data node from the cluster
+
+```yaml
+# view queries on data node 
+command: "query --host {{.DataNode}} --ddoc scale ..."
+```
+
+
+**.NthDataNode**
+
+Shortcut to get Nth data node from the cluster, where N=0 is the first data node.
+
+```yaml
+# run view queries against forth data node 
+command: "query --host {{.NthDataNode 4}} --ddoc scale..."
+```
+
 
 
