@@ -1,9 +1,12 @@
 ### Overview
 Scope methods are used to help tests access scope resources without knowing specifics such as IP address, Ports, Bucket name, etc..   These are defined [lib/template.go](https://github.com/couchbaselabs/sequoia/blob/master/lib/template.go) and work in conjunction with [golang text/template](https://golang.org/pkg/text/template/) to create dynamic tests that can adopt to various scopes.
 
-### Getting Servers
-The following methods can be used by tests to access server resources from scope.  For the sake of example assume the following 6x2 xdcr scope is defined:
 
+### Server Methods
+
+**net**
+
+Helper method to resolve ip address of the server names used by scope.  This method often used at the end of a pipeline as seen below.
 
 **.Nodes:**
 
@@ -82,5 +85,6 @@ Shortcut to get Nth data node from the cluster, where N=0 is the first data node
 command: "query --host {{.NthDataNode 4}} --ddoc scale..."
 ```
 
-
+### Bucket methods
+**.BucketName**
 
