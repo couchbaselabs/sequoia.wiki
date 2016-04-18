@@ -104,9 +104,9 @@ Or you can run pillow fight on the 2nd node of the remote cluster
 
 ### Test File
 
-Test file defines containers to run along with commands for writing end-to-end tests.
+Test file defines containers to run along with commands for writing end-to-end tests.  A test defines a list of actions separated by a single '-' yaml char to denote list of actions.
 
-``yaml
+```yaml
 # syntax
 -
    image: <docker_image>
@@ -130,4 +130,3 @@ For example:
 -
    command: "-U {{.Orchestrator}} -M 512 -p ccc -I {{.Scale 1000}} -B {{.Scale 100}} -t 4  --rate-limit {{.Scale 1000}}"
 ```
-
