@@ -82,7 +82,7 @@ servers:
      buckets: other
 ```
 
-As mentioned above the servers here are just reference names and not real hostnames.  See Providers page for information about how the provider supplies the backing IP addresses to scopes.
+As mentioned above the servers here are just reference names and not real hostnames.  [See Providers page](https://github.com/couchbaselabs/sequoia/wiki/Providers) for information about how the provider supplies the backing IP addresses to scopes.
 
 The above scope can be referenced in the test using [Scope Methods](https://github.com/couchbaselabs/sequoia/wiki/Scope-Methods).  For example, you could run tpcc container against the query node on local cluster:
 
