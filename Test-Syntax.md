@@ -19,12 +19,11 @@ test: tests/simple/test_simple.yml
 provider: docker
 
 # test options.
-options:
-  scale: 1   # passed to .Scale at runtime for scaling test
-  skip_setup: false 
-  skip_test: false
-  skip_teardown: false
-  repeat: 0  # set to -1 to run forever
+scale: 1   # passed to .Scale at runtime for scaling test
+skip_setup: false 
+skip_test: false
+skip_teardown: false
+repeat: 0  # set to -1 to run forever
 ```
 
 ### Scope File
