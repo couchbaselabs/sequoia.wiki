@@ -56,8 +56,8 @@ For instance, let's say you have a test that is failing.  You can always attach 
 
 Step 1: Get the testrunner container id
 ```bash
-docker ps | grep testrunner
-8a32db881e3f        sequoiatools/testrunner   "./testrunner -i b/re"    2 minutes ago       Up 2 minutes                                                                                                                                   modest_bartik
+docker ps | grep testrunner | awk '{print $1}'
+8a32db881e3f
 ```
 
 Step 2: Enter into testrunner container 
