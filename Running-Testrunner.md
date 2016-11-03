@@ -1,13 +1,17 @@
 ### Getting Started
 Sequoia can be used to quickly spin up a clean set of containers for use with testrunner.  The following command demonstrates how we can quickly run the basic build sanity test:
 ```bash
-./sequoia -scope tests/testrunner/scope_4Nodes.yml -test tests/testrunner/test_buildSanity.yml -log_level 2
+./sequoia -scope tests/testrunner/scope_4Nodes.yml \
+          -test tests/testrunner/test_buildSanity.yml \
+          -log_level 2
 ```
 Notice that the scope file and test file have already been checked into the sequioa repository.  Where the contents of the test_buildSanity.yml is simply defining the testrunner command we want to run.
 ```yaml
 # run build sanity
 - image: sequoiatools/testrunner
-  command: "-i b/resources/4-nodes-template.ini -c conf/py-multi-node-sanity.conf -p get-cbcollect-info=True"
+  command: "-i b/resources/4-nodes-template.ini 
+            -c conf/py-multi-node-sanity.conf 
+            -p get-cbcollect-info=True"
   wait: true
 ```
 
@@ -17,7 +21,9 @@ If instead you wanted to run a different testrunner test, you should provided th
 ```yaml
 # run LLW
 - image: sequoiatools/testrunner
-  command: "-i b/resources/4-nodes-template.ini -t epengine.lww_stats.LWWStatsTests.test_drift_stats,conflict_resolution=lww -p get-cbcollect-info=True"
+  command: "-i b/resources/4-nodes-template.ini 
+           -t epengine.lww_stats.LWWStatsTests.test_drift_stats,conflict_resolution=lww 
+           -p get-cbcollect-info=True"
   wait: true
 ```
 
