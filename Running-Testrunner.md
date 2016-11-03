@@ -48,5 +48,28 @@ buckets: # define 1 bucket with 'scale' design-doc
 Where 'count: 10' is defined.  Note: you will also need to make sure that your test yml is providing a 10 node ini as testrunner relies on the ini file at runtime.  The scope file is simply making the resources available to testrunner.
 
 
+### Debugging!
+
+You can keep containers alive after test has finished by passing the **--skip_cleanup** option to Sequoia.  By keeping them from being removed you can later attach and debug any errors that occurred during the test.  This applies for both couchbase and testrunner containers.
+
+For instance, let's say you have a test that is failing.  You can always attach to it's command line and re-run testrunner to do hands on debugging.
+
+Step 1: Get the testrunner container id
+```bash
+docker ps | grep testrunner
+8a32db881e3f        sequoiatools/testrunner   "./testrunner -i b/re"    2 minutes ago       Up 2 minutes                                                                                                                                   modest_bartik
+```
+
+Step 2: Enter into testrunner container 
+```bash
+docker exec -it  8a32db881e3f bash
+```
+
+Step 3: Re-run the test (may want to add any breakpoints prior to this)
+```bash
+# lww test
+./testrunner -i b/resources/4-nodes-template.ini get-cbcollect-info=True -t epengine.lww_stats.LWWStatsTests.test_drift_stats,conflict_resolution=lww
+```
+
 
 
