@@ -74,7 +74,8 @@ docker exec -it  8a32db881e3f bash
 Step 3: Re-run the test (may want to add any breakpoints prior to this)
 ```bash
 # lww test
-./testrunner -i b/resources/4-nodes-template.ini get-cbcollect-info=True -t epengine.lww_stats.LWWStatsTests.test_drift_stats,conflict_resolution=lww
+./testrunner -i b/resources/4-nodes-template.ini get-cbcollect-info=True \
+             -t epengine.lww_stats.LWWStatsTests.test_drift_stats,conflict_resolution=lww
 ```
 
 
