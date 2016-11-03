@@ -7,7 +7,7 @@ Sequoia can be used to quickly spin up a clean set of containers for use with te
 ```
 Notice that the scope file and test file have already been checked into the sequioa repository.  Where the contents of the test_buildSanity.yml is simply defining the testrunner command we want to run.
 ```yaml
-# run build sanity
+# test_buildSanity.yml
 - image: sequoiatools/testrunner
   command: "-i b/resources/4-nodes-template.ini 
             -c conf/py-multi-node-sanity.conf 
