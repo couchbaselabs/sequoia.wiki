@@ -28,6 +28,7 @@ To build a new testrunner image, run in exec mode, then do a commit + tag + push
 ./sequoia testrunner \
    -command "-i b/resources/4-nodes-template.ini -c conf/simple.conf" \
    --exec
+git pull
 docker commit 780ccd0e22ed   # returns sha256:12e341ff1
 docker tag 12e341ff1 sequoiatools/testrunner
 docker push sequoiatools/testrunner
