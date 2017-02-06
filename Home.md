@@ -17,7 +17,7 @@ You can run this command as many times as you want and each time new containers 
 If instead you wanted to manually run a testrunner test, simply provide the --exec option and you will have a debeugging environment to run your tests:
 ```bash
 ./sequoia testrunner -command "-i b/resources/4-nodes-template.ini -c conf/simple.conf"  --exec
-``
+```
 
 
 
