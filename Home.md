@@ -1,4 +1,4 @@
-### Getting Started
+### Testrunner workflow
 Sequoia can be used to quickly spin up a clean set of containers for use with testrunner.  
 
 Prior to running this be sure to check out the testrunner submodule: 
