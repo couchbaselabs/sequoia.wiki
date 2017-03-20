@@ -28,3 +28,5 @@ docker node update  --label-add "zone=client"  <node_id>
 ./sequoia -provider file:default.yml
 ```
 
+## **Swarm Clustering**
+...
