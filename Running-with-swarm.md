@@ -14,8 +14,17 @@ docker node ls -q
 docker node update  --label-add "zone=client"  <node_id>
 ```
 
-**Run simple test with swarm provider**
+**Run simple test **
 ```bash
-./sequoia -provider swarm
+# the client will detect that local host is swarm
+# and start containers as swarm service
+./sequoia 
+```
+
+**Run simple test against couchbase vms**
+```bash
+# clients started in the swarm will target
+# the addresses in providers/file/default.yml
+./sequoia -provider file:default.yml
 ```
 
