@@ -10,8 +10,12 @@ docker swarm init
 docker node ls -q
 > 06sdvc8sv9aq37ac8zag0lu6s
 
-# add node to the 'client' zone (**replace** with your ID from previous step)
-docker node update  --label-add "zone=client"  06sdvc8sv9aq37ac8zag0lu6s
+# add node to the 'client' zone 
+docker node update  --label-add "zone=client"  <node_id>
+```
 
+**Run simple test with swarm provider**
+```bash
+./sequoia -provider swarm
 ```
 
