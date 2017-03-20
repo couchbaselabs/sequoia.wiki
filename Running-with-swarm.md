@@ -14,7 +14,7 @@ docker node ls -q
 docker node update  --label-add "zone=client"  <node_id>
 ```
 
-**Run simple test **
+**Run simple test**
 ```bash
 # the client will detect that local host is swarm
 # and start containers as swarm service
